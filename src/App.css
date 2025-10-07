@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+.App {
+  width: 100vw;
+  min-height: 100vh; /* allow page to grow */
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* New styles for Accueil page */
+.accueil {
+  position: relative;
+  width: 100%;
+  min-height: 100vh; /* allow page to grow beyond viewport */
+  background: #07030a; /* deep black/purple */
+  color: #fff;
+  overflow: visible;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Top bar - iOS-like glass navbar */
+.topbar {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center content visually like iOS */
+  gap: 18px;
+  width: min(1100px, calc(100% - 64px));
+  height: 56px;
+  padding: 8px 18px;
+  border-radius: 16px; /* more rounded like iOS */
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 6px 20px rgba(2,6,23,0.45), inset 0 1px 0 rgba(255,255,255,0.02);
+  backdrop-filter: blur(12px) saturate(1.05);
+  z-index: 100; /* ensure above content */
+  -webkit-backdrop-filter: blur(12px) saturate(1.05);
+}
+
+/* brand region slightly left aligned within the centered bar */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  margin-right: auto; /* push nav toward center/right as needed */
+  margin-left: 6px;
+}
+
+/* softened logo with subtle inner glow */
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 6px 18px rgba(2,6,23,0.45);
+  border: 1px solid rgba(255,255,255,0.03);
+  font-size: 14px;
+}
+
+/* compact brand text, subtle weight */
+.brand-text {
+  font-weight: 600;
+  opacity: 0.95;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+/* nav container centered visually */
+.nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* nav links as small pills (iOS-style controls) */
+.nav-link {
+  color: rgba(255,255,255,0.92);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: transparent;
+  transition: transform .14s ease, background .14s ease, opacity .14s ease;
+  opacity: 0.95;
+  -webkit-tap-highlight-color: transparent;
+  border: 1px solid transparent;
+  backdrop-filter: none;
+}
+
+/* hover / focus states like iOS touch feedback */
+.nav-link:hover,
+.nav-link:focus {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-1px);
+  outline: none;
+  opacity: 1;
+  border-color: rgba(255,255,255,0.06);
+}
+
+/* active/selected look */
+.nav-link.active {
+  background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(12,20,40,0.35);
+  transform: translateY(-1px);
+}
+
+/* compact on small screens */
+@media (max-width: 640px) {
+  .topbar {
+    width: calc(100% - 32px);
+    height: 52px;
+    padding: 6px 12px;
+    border-radius: 14px;
+  }
+  .brand-text { display: none; } /* keep logo only on very small screens */
+  .nav-link { padding: 6px 10px; font-size: 12px; }
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 15; /* above orb but below topbar if needed */
+  pointer-events: none; /* let buttons be interactive via hero-content */
+}
+.hero-content {
+  position: relative;
+  text-align: center;
+  max-width: 840px;
+  padding: 40px;
+  pointer-events: auto;
+}
+
+/* Hero additions */
+.overline {
+  display: inline-block;
+  color: rgba(255,255,255,0.65);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.description {
+  margin: 0 auto;
+  max-width: 720px;
+  color: rgba(255,255,255,0.85);
+  font-size: 18px;
+  line-height: 1.6;
+  margin-top: 12px;
+  margin-bottom: 20px;
+  opacity: 0.95;
+}
+
+/* badge */
+.badge {
+  display: inline-block;
+  margin-bottom: 22px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* title */
+.title {
+  margin: 0 auto 28px;
+  font-size: clamp(28px, 5vw, 56px);
+  line-height: 1.02;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.6);
+}
+
+/* cta buttons */
+.cta {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 6px;
+}
+.btn {
+  padding: 14px 30px;
+  border-radius: 32px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary {
+  background: #fff;
+  color: #0b0b0d;
+  box-shadow: 0 8px 30px rgba(90, 120, 255, 0.12);
+  text-decoration: none !important;
+}
+.btn-secondary {
+  background: rgba(255,255,255,0.03);
+  color: rgba(255,255,255,0.9);
+  border: 1px solid rgba(255,255,255,0.04);
+  text-decoration: none !important;
+}
+
+/* demo toggle bottom-right */
+.demo-toggle {
+  position: absolute;
+  right: 28px;
+  bottom: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 25;
+  color: rgba(255,255,255,0.8);
+  font-weight: 500;
+}
+
+/* simple switch */
+.switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  display: inline-block;
+}
+.switch input { display: none; }
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background: rgba(255,255,255,0.12);
+  border-radius: 999px;
+  inset: 0;
+  transition: background .18s;
+}
+.slider::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform .18s;
+}
+.switch input:checked + .slider {
+  background: linear-gradient(90deg,#6e5aff,#3fe0ff);
+}
+.switch input:checked + .slider::after {
+  transform: translateX(18px);
+}
+
+/* bottom description section - tall so user must scroll to reach it */
+.description-section {
+  min-height: 60vh; /* reduced so section appears higher (monte un peu) */
+  display: flex;
+  align-items: center; /* center vertically so text is higher on screen */
+  justify-content: center;
+  padding: 60px 20px; /* slightly smaller padding */
+  z-index: 16;
+  pointer-events: auto;
+}
+
+.description-inner {
+  max-width: 840px;
+  background: rgba(255,255,255,0.02);
+  padding: 28px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+  font-size: larger;
+
+}
+
+/* clean minimal container for extra content - rest handled by Tailwind classes */
+.extra-content {
+  position: relative;
+  width: 100%;
+  padding: 48px 20px 160px; /* espace suffisant pour le scroll */
+  display: flex;
+  justify-content: center;
+  pointer-events: auto; /* allow ScrollReveal items to be interactive */
+  z-index: 16;
+}
+
+/* central wrapper to constrain content width */
+.extra-grid {
+  width: min(1100px, calc(100% - 64px));
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+/* layout for larger screens: center on first row, left/right on second row */
+@media (min-width: 900px) {
+  .extra-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "center center"
+      "left right";
+    gap: 56px;
+  }
+  .extra-center  { grid-area: center; justify-self: center; width: 70%; }
+  .extra-left    { grid-area: left;   justify-self: start;  width: 320px; }
+  .extra-right   { grid-area: right;  justify-self: end;    width: 320px; }
+}
+
+/* small screens stack vertically */
+@media (max-width: 899px) {
+  .extra-center, .extra-left, .extra-right { width: 100%; }
+}
+
+/* minor spacing tweaks for inner blocks so ScrollReveal doesn't overflow */
+.extra-center,
+.extra-left,
+.extra-right {
+  pointer-events: auto;
+  box-sizing: border-box;
+  padding: 4px 8px;
+}
+
+/* vertical decorative labels (fixed, non-interactive) */
+.vertical-label {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.65);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  z-index: 21;
+  white-space: nowrap;
+}
+
+/* left and right placement and rotation */
+.vertical-label.left {
+  left: 15px;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left center;
+}
+.vertical-label.right {
+  right: 8px;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: right center;
+}
+
+/* responsive: hide fixed labels on very small screens to avoid overlap */
+@media (max-width: 600px) {
+  .vertical-label { display: none; }
+}
+
